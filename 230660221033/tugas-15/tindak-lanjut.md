@@ -1,0 +1,10 @@
+# Daftar Tindak Lanjut Perbaikan — CeriaReads
+
+Berdasarkan hasil pengujian dan evaluasi pada `catatan-pengujian.md`, berikut adalah daftar temuan dan rencana tindak lanjut yang diprioritaskan berdasarkan dampaknya terhadap alur utama sebelum pengumpulan akhir (UAS):
+
+| No. | Temuan dan bukti | Prioritas | Tindakan perbaikan | Status |
+|:---:|:-----------------|:---------|:------------------|:------:|
+| 1 | **Persistensi penyimpanan data masih bersifat sementara (*in-memory*)** — Data pengajuan baru hilang saat peramban dimuat ulang (`dokumentasi-penggunaan.md` Bagian 7). | Tinggi | Menghubungkan `CeriaReadsRepository` dengan penyimpanan lokal persisten (`shared_preferences` / SQLite) atau endpoint REST API agar data tetap tersimpan lintas sesi. | Belum |
+| 2 | **Pengujian build APK Android (`TC-07`) belum dijalankan** — Pengujian baru dilakukan pada target Web Chrome karena keterbatasan konfigurasi Android SDK (`catatan-pengujian.md` Bagian 2). | Sedang | Menyiapkan Android SDK / emulator pada lingkungan pengembangan, menjalankan `flutter build apk --release`, dan memverifikasi alur utama pada layar emulator Android. | Belum |
+| 3 | **Unggah lampiran bukti foto masih menggunakan nama file simulasi** — Pada form terintegrasi `1.0.0-rc.1`, atribut `namaFileLampiran` masih diisi teks tetap `'sampul_buku.jpg'` (`lib/main.dart`). | Sedang | Mengintegrasikan komponen pemilih gambar (`image_picker`) beserta validasi ekstensi (`.jpg`/`.png`) dan batas ukuran maksimal 5 MB dari modul Tugas 12 ke dalam form utama. | Belum |
+| 4 | **Penambahan skenario widget test untuk tombol verifikasi petugas (`Setujui`/`Tolak`)** — Saat ini `test/integrasi_release_test.dart` baru mengotomatiskan alur tambah data dan filter status (`bukti-pengujian/log-verifikasi-dan-uji.md`). | Rendah | Menambahkan kasus uji otomatis pada berkas `test/` untuk memastikan perubahan status di panel detail langsung memperbarui badge pada daftar. | Proses |

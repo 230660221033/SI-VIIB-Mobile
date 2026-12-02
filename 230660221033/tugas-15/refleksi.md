@@ -1,0 +1,5 @@
+# Refleksi Tugas 15 — Dokumentasi dan Pengujian Project
+**Nama:** Yelly Ambarwaty  
+**NIM:** 230660221033  
+
+Hasil pengujian yang paling penting adalah lulusnya skenario integrasi penambahan pengajuan dan penyaringan status (`TC-01` hingga `TC-06`) dengan hasil analisis statis bersih (`No issues found!`), karena hal ini membuktikan bahwa satu sumber data (`CeriaReadsRepository`) mampu menjaga konsistensi informasi antarhalaman tanpa kesalahan tampilan pada layar sempit maupun lebar. Batasan utama yang masih perlu diperbaiki adalah sifat penyimpanan data yang masih sementara di memori (*in-memory*) serta belum dijalankannya pengujian langsung pada paket instalasi Android (`TC-07`). Sebelum pengumpulan akhir UAS, saya akan memprioritaskan integrasi penyimpanan persisten dan melengkapi pengujian pada target Android agar aplikasi siap digunakan secara menyeluruh.
